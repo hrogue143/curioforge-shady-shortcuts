@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#202225">
+<meta name="description" content="Rescue the tools hiding in the park. Match icons to the default shortcuts in Photoshop, Illustrator, InDesign and Premiere Pro.">
+<title>Shady Shortcuts · CurioForge Education</title>
+<link rel="icon" href="assets/key.webp">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="svgBank" aria-hidden="true">
+ <defs>
+ <symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2v2a5 5 0 0 0 5 5m11-7h4v2a5 5 0 0 1-5 5m-5 3v6m-5 0h10"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M2 4q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 5v15"/></symbol>
+ <symbol id="tune" viewBox="0 0 24 24"><path d="M2 7h4m5 0h11M2 17h11m5 0h4"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+ <symbol id="point" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 9v4l3 2M10 1h4m3.9 5.7 1.9-1.9"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.4" d="M8 5v14M16 5v14"/></symbol>
+ <symbol id="keyboard" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.2M10 9h.2M14 9h.2M19 9h.2M5 12h.2M10 12h.2M14 12h.2M19 12h.2M8 15h8"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L20 6"/></symbol>
+ <symbol id="flame" viewBox="0 0 24 24"><path d="M12 22C4 22 2 14 6 9q0 3 2 3c0-4 5-5 3-11q8 4 6 11 2-1 2-3c4 6 0 13-7 13Z"/></symbol>
+ <symbol id="leaf" viewBox="0 0 24 24"><path d="M6 18C1 8 12 4 21 3c0 12-3 20-15 15ZM3 22l12-12"/></symbol>
+ </defs>
+</svg>
+<header><div class="head wrap">
+ <div class="identity"><a id="home" aria-label="CurioForge Education home" href="https://hrogue143.github.io/curioforge-education/" target="_blank" rel="noopener noreferrer"><img alt="" src="assets/brand.svg"><strong>CurioForge</strong></a><i></i><span>Shady Shortcuts</span></div>
+ <nav aria-label="Game controls">
+ <button id="help" title="How to play" aria-label="How to play"><svg><use href="#book"/></svg><span>How to play</span></button>
+ <button id="ranks" title="Leaderboard" aria-label="Leaderboard"><svg><use href="#trophy"/></svg><span>Leaderboard</span></button>
+ <button id="settings" title="Settings" aria-label="Settings"><svg><use href="#tune"/></svg><span>Settings</span></button>
+ </nav>
+</div></header>
+<main class="wrap">
+ <noscript>Enable JavaScript to play Shady Shortcuts.</noscript>
+ <section id="hud" hidden aria-label="Round">
+  <div id="current"></div>
+  <div class="totals"><span class="counter"><svg><use href="#leaf"/></svg><b id="caught">0</b><span>rescued</span></span>
+  <span class="counter streak"><svg><use href="#flame"/></svg><b id="streak">0</b><span>streak</span></span>
+  <span class="counter time"><svg><use href="#clock"/></svg><b id="time" role="timer">0:00</b></span>
+  <button id="hold" aria-label="Pause round" title="Pause or end round"><svg><use href="#pause"/></svg><span>Pause</span></button></div>
+ </section>
+ <div id="stage">
+  <div id="mainCol">
+   <div id="park" aria-hidden="true">
+    <div id="scenery"><img id="scene" draggable="false" src="assets/park.webp" alt="">
+     <div id="hiding"></div>
+     <div id="titleArt"><span>Shady</span><span>Shortcuts</span><i>✦</i><i>✦</i></div>
+    </div>
+   </div>
+   <section id="welcome" aria-labelledby="intro">
+    <div class="intro"><img alt="" src="assets/key.webp"><div><h1 id="intro">Oh no! The tools have gone into hiding!</h1>
+    <p>Choose the right shortcut to help each tool hop back onto the toolbar.</p></div></div>
+    <div class="setup">
+     <fieldset><legend>Choose a program <small>2025</small></legend><div class="opts" id="programs"></div></fieldset>
+     <fieldset><legend>Choose a difficulty</legend><div class="opts" id="levels"></div></fieldset>
+    </div>
+    <div class="goRow"><p id="summary"></p>
+    <button id="start" class="primary">Start round <svg><use href="#point"/></svg></button></div>
+   </section>
+   <section id="task" hidden aria-label="Shortcut question">
+    <div class="prompt"><div id="target"></div><div><div id="step"></div><h2 id="question" aria-live="polite" tabindex="-1"></h2></div></div>
+    <div id="choices" role="group" aria-labelledby="question"></div>
+    <div class="under"><p id="info" role="status"></p><button id="stop">End round</button></div>
+   </section>
+  </div>
+  <aside id="toolbox" hidden><h2>Toolbar</h2><div id="slots"></div><button id="collection" title="See rescued tools">View tools</button></aside>
+ </div>
+ <footer><span id="identityText"></span><span id="storage"></span></footer>
+</main>
+<dialog id="popup" aria-labelledby="dialogTitle"><div id="inside"></div></dialog>
+<script src="catalog.js"></script>
+<script src="icons.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
